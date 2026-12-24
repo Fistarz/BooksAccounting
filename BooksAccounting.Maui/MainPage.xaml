@@ -5,32 +5,50 @@
     x:Class="BooksAccounting.Maui.MainPage"
     Title="Каталог книг">
 
-    <VerticalStackLayout Padding="20" Spacing="15">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
 
-        <Label
-            Text="Каталог книг"
-            FontSize="26"
-            FontAttributes="Bold"
-            HorizontalOptions="Center" />
+            <Label Text="Каталог книг" FontSize="26" FontAttributes="Bold" HorizontalOptions="Center" />
+            <Button Text="Загрузить книги" Clicked="OnLoadBooksClicked" />
+            <Label Text="Добавление книги" FontSize="20" FontAttributes="Bold" />
+            <Entry x:Name="TitleEntry" Placeholder="Название книги" />
+            <Entry x:Name="YearEntry" Placeholder="Год издания" Keyboard="Numeric" />
+            <Label Text="Автор" />
+            <Picker x:Name="AuthorPicker" Title="Выберите автора" ItemDisplayBinding="{Binding Name}" />
+            <Label Text="Категория" />
+            <Picker x:Name="CategoryPicker" Title="Выберите категорию" ItemDisplayBinding="{Binding Name}" />
 
-        <Button
-            Text="Загрузить книги"
-            Clicked="OnLoadBooksClicked" />
+            <HorizontalStackLayout Spacing="10">
+                <Label Text="Книга доступна"
+                       VerticalOptions="Center" />
+                <Switch x:Name="AvailableSwitch"
+                        IsToggled="True" />
+            </HorizontalStackLayout>
 
-        <CollectionView x:Name="BooksList">
-            <CollectionView.ItemTemplate>
-                <DataTemplate>
-                    <Border Padding="10" Margin="5" Stroke="#CCCCCC">
-                        <VerticalStackLayout Spacing="5">
-                            <Label Text="{Binding Title}" FontSize="18" FontAttributes="Bold" />
-                            <Label Text="{Binding AuthorName, StringFormat='Автор: {0}'}" />
-                            <Label Text="{Binding CategoryName, StringFormat='Категория: {0}'}" />
-                            <Label Text="{Binding Year, StringFormat='Год: {0}'}" />
-                        </VerticalStackLayout>
-                    </Border>
-                </DataTemplate>
-            </CollectionView.ItemTemplate>
-        </CollectionView>
 
-    </VerticalStackLayout>
+            <Button x:Name="AddBookButton" Text="Добавить книгу" Clicked="OnAddBookClicked" />
+            <Label Text="Список книг" FontSize="20" FontAttributes="Bold" />
+
+            <CollectionView x:Name="BooksList">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Padding="10" Margin="5"
+                                Stroke="#CCCCCC">
+                            <VerticalStackLayout Spacing="5">
+                                <Label Text="{Binding Title}"
+                                       FontSize="18"
+                                       FontAttributes="Bold" />
+                                <Label Text="{Binding AuthorName, StringFormat='Автор: {0}'}" />
+                                <Label Text="{Binding CategoryName, StringFormat='Категория: {0}'}" />
+                                <Label Text="{Binding Year, StringFormat='Год: {0}'}" />
+
+                                <Button Text="Редактировать" Clicked="OnEditBookClicked" />
+                                <Button Text="Удалить" Clicked="OnDeleteBookClicked" CommandParameter="{Binding .}" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>

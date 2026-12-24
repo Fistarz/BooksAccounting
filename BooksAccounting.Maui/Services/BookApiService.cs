@@ -30,4 +30,21 @@ public class BookApiService
     {
         return await _httpClient.GetFromJsonAsync<List<Category>>("api/categories") ?? new List<Category>();
     }
+    public async Task CreateBookAsync(CreateBookRequest book)
+    {
+        var response = await _httpClient.PostAsJsonAsync("api/books", book);
+
+        response.EnsureSuccessStatusCode();
+    }
+    public async Task UpdateBookAsync(int id, UpdateBookRequest book)
+    {
+        var response = await _httpClient.PutAsJsonAsync($"api/books/{id}", book);
+
+        response.EnsureSuccessStatusCode();
+    }
+    public async Task DeleteBookAsync(int id)
+    {
+        var response = await _httpClient.DeleteAsync($"api/books/{id}");
+        response.EnsureSuccessStatusCode();
+    }
 }
