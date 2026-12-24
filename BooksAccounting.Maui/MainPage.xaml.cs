@@ -1,24 +1,27 @@
-﻿namespace BooksAccounting.Maui
+﻿using BooksAccounting.Maui.Services;
+
+namespace BooksAccounting.Maui;
+
+public partial class MainPage : ContentPage
 {
-    public partial class MainPage : ContentPage
+    private readonly BookApiService _apiService;
+
+    public MainPage()
     {
-        int count = 0;
+        InitializeComponent();
+        _apiService = new BookApiService();
+    }
 
-        public MainPage()
+    private async void OnLoadBooksClicked(object sender, EventArgs e)
+    {
+        try
         {
-            InitializeComponent();
+            var books = await _apiService.GetBooksAsync();
+            BooksList.ItemsSource = books;
         }
-
-        private void OnCounterClicked(object? sender, EventArgs e)
+        catch (Exception ex)
         {
-            count++;
-
-            if (count == 1)
-                CounterBtn.Text = $"Clicked {count} time";
-            else
-                CounterBtn.Text = $"Clicked {count} times";
-
-            SemanticScreenReader.Announce(CounterBtn.Text);
+            await DisplayAlertAsync( "Ошибка", $"Не удалось загрузить книги: {ex.Message}", "OK");
         }
     }
 }

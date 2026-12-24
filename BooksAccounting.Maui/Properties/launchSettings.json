@@ -1,8 +1,14 @@
 {
   "profiles": {
-    "Windows Machine": {
+    "http": {
       "commandName": "Project",
-      "nativeDebugging": false
+      "dotnetRunMessages": true,
+      "launchBrowser": true,
+      "launchUrl": "swagger",
+      "applicationUrl": "http://127.0.0.1:5047",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
     }
   }
 }
