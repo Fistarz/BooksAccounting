@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/DB/" />
+  <Folder Name="/Элементы решения/">
+    <File Path=".gitignore" />
+  </Folder>
+  <Project Path="BooksAccounting.Maui/BooksAccounting.Maui.csproj" />
+  <Project Path="BooksAccounting.WebApi/BooksAccounting.WebApi.csproj" />
+  <Project Path="BooksAccounting.WebApp/BooksAccounting.WebApp.csproj" />
+</Solution>

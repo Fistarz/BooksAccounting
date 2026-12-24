@@ -1,0 +1,24 @@
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Build results
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+
+# NuGet
+*.nupkg
+packages/
+
+# Visual Studio cache
+*.cache
+
+# User-specific files
+*.rsuser
+
+# Secrets and local settings
+appsettings.Local.json

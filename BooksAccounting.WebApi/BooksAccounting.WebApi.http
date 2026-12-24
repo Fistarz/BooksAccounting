@@ -1,0 +1,6 @@
+@BooksAccounting.WebApi_HostAddress = http://localhost:5047
+
+GET {{BooksAccounting.WebApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
