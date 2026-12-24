@@ -1,0 +1,102 @@
+﻿@page
+@model BooksAccounting.Web.Pages.AddModel
+
+@{
+    ViewData["Title"] = "Добавление книги";
+}
+
+<h1>Добавление книги</h1>
+
+<div class="row">
+    <div class="col-md-6">
+
+        <form method="post">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger mb-3">
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Book.Title" class="form-label">
+                    Название книги
+                </label>
+
+                <input asp-for="Book.Title" class="form-control" />
+
+                <span asp-validation-for="Book.Title"
+                      class="text-danger">
+                </span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Book.Year" class="form-label">
+                    Год издания
+                </label>
+
+                <input asp-for="Book.Year"
+                       type="number"
+                       class="form-control" />
+
+                <span asp-validation-for="Book.Year"
+                      class="text-danger">
+                </span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Book.AuthorId" class="form-label">
+                    Автор
+                </label>
+
+                <select asp-for="Book.AuthorId"
+                        asp-items="Model.Authors"
+                        class="form-select">
+                    <option value="0">Выберите автора</option>
+                </select>
+
+                <span asp-validation-for="Book.AuthorId"
+                      class="text-danger">
+                </span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Book.CategoryId" class="form-label">
+                    Категория
+                </label>
+
+                <select asp-for="Book.CategoryId"
+                        asp-items="Model.Categories"
+                        class="form-select">
+                    <option value="0">Выберите категорию</option>
+                </select>
+
+                <span asp-validation-for="Book.CategoryId"
+                      class="text-danger">
+                </span>
+            </div>
+
+            <div class="form-check mb-3">
+                <input asp-for="Book.IsAvailable"
+                       class="form-check-input" />
+
+                <label asp-for="Book.IsAvailable"
+                       class="form-check-label">
+                    Книга доступна
+                </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Добавить
+            </button>
+
+            <a asp-page="/Index" class="btn btn-secondary">
+                Назад
+            </a>
+
+        </form>
+
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

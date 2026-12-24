@@ -1,7 +1,16 @@
+using BooksAccounting.WebApp.Services;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorPages();
+
+builder.Services.AddHttpClient<BookApiService>(client =>
+{
+    var apiUrl = builder.Configuration["ApiSettings:BaseUrl"];
+
+    client.BaseAddress = new Uri(apiUrl!);
+});
 
 var app = builder.Build();
 
@@ -15,12 +24,12 @@ if (!app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+app.UseStaticFiles();
+
 app.UseRouting();
 
 app.UseAuthorization();
 
-app.MapStaticAssets();
-app.MapRazorPages()
-   .WithStaticAssets();
+app.MapRazorPages();
 
 app.Run();

@@ -1,10 +1,86 @@
 ﻿@page
-@model IndexModel
+@model BooksAccounting.Web.Pages.IndexModel
+
 @{
-    ViewData["Title"] = "Home page";
+    ViewData["Title"] = "Каталог книг";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<h1 class="mb-4">Книжный каталог</h1>
+
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+    <div class="alert alert-danger">
+        @Model.ErrorMessage
+    </div>
+}
+
+<div class="mb-3">
+    <a asp-page="/Add" class="btn btn-primary">
+        Добавить книгу
+    </a>
 </div>
+
+@if (Model.Books.Count == 0)
+{
+    <div class="alert alert-info">
+        Книги не найдены.
+    </div>
+}
+else
+{
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Название</th>
+                <th>Автор</th>
+                <th>Категория</th>
+                <th>Год</th>
+                <th>Доступность</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var book in Model.Books)
+            {
+                <tr>
+                    <td>@book.Id</td>
+                    <td>@book.Title</td>
+                    <td>@book.AuthorName</td>
+                    <td>@book.CategoryName</td>
+                    <td>@(book.Year?.ToString() ?? "—")</td>
+                    <td>
+                        @if (book.IsAvailable)
+                        {
+                            <span class="text-success">Доступна</span>
+                        }
+                        else
+                        {
+                            <span class="text-danger">Недоступна</span>
+                        }
+                    </td>
+                    <td>
+                        <a asp-page="/Edit"
+                           asp-route-id="@book.Id"
+                           class="btn btn-warning btn-sm">
+                            Редактировать
+                        </a>
+
+                        <form method="post"
+                              asp-page-handler="Delete"
+                              asp-route-id="@book.Id"
+                              class="d-inline"
+                              onsubmit="return confirm('Удалить эту книгу?');">
+
+                            <button type="submit"
+                                    class="btn btn-danger btn-sm">
+                                Удалить
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
